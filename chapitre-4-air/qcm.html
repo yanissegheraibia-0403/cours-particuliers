@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QCM d'entraînement · Qualité de l'air</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<main>
+<header class="site"><a href="index.html">← Accueil</a> <a href="cours.html">Cours</a> <a href="corrections.html">Corrections</a></header>
+
+<h1>QCM d'entraînement · Qualité de l'air</h1>
+<p class="sub">Chaque série tire 10 questions au hasard, dans un ordre et avec des réponses mélangés. Les questions avec calcul ont des valeurs qui changent. Vous pouvez recommencer autant de fois que vous voulez : rien n'est enregistré, et ce n'est pas noté.</p>
+<div class="box methode"><strong>Consigne</strong>Cocher la ou les bonnes réponses. Certaines questions ont plusieurs bonnes réponses : c'est indiqué. Puis cliquer sur « Corriger ». Lire l'explication de chaque question, surtout celles que vous avez ratées.</div>
+
+<div id="app"></div>
+
+<script>
+/* ---------- Questions fixes ---------- */
+/* opts : [texte, est_correct]. multi : plusieurs bonnes réponses possibles. */
+const STATIC = [
+  { q: "Le gaz majoritaire de l'air, en fraction molaire, est :", multi: false,
+    opts: [["le diazote N₂ (0,7808)", 1], ["le dioxygène O₂ (0,2095)", 0], ["l'argon Ar (0,0093)", 0]],
+    expl: "Le diazote représente environ 78 % de l'air : c'est le constituant majoritaire. Le dioxygène (environ 21 %) est le second." },
+  { q: "La fraction molaire d'un constituant est :", multi: false,
+    opts: [["le rapport n<sub>i</sub> / n<sub>tot</sub>, sans unité, entre 0 et 1", 1], ["le rapport n<sub>i</sub> / n<sub>tot</sub> exprimé en mol", 0], ["le rapport n<sub>tot</sub> / n<sub>i</sub>", 0]],
+    expl: "x<sub>i</sub> = n<sub>i</sub> / n<sub>tot</sub> : c'est un rapport de quantités de matière, donc sans unité. Il est compris entre 0 et 1." },
+  { q: "Le pourcentage molaire s'obtient à partir de la fraction molaire :", multi: false,
+    opts: [["en la multipliant par 100", 1], ["en la divisant par 100", 0], ["en la multipliant par 1000", 0]],
+    expl: "x (%mol) = x × 100. Par exemple 0,21 devient 21 %." },
+  { q: "Un test à l'eau de chaux qui se trouble met en évidence :", multi: false,
+    opts: [["le dioxygène", 0], ["le dioxyde de carbone", 1], ["l'eau", 0]],
+    expl: "En présence de CO₂, l'eau de chaux forme un précipité blanc de carbonate de calcium CaCO₃(s)." },
+  { q: "Le sulfate de cuivre anhydre, au contact de l'eau :", multi: false,
+    opts: [["reste blanc", 0], ["devient bleu, en formant CuSO₄(H₂O)₅", 1], ["devient noir", 0]],
+    expl: "Le sulfate de cuivre anhydre est une poudre blanche. Avec l'eau, il devient bleu : c'est le pentahydrate." },
+  { q: "Pour tester la présence de dioxygène dans un milieu, on approche :", multi: false,
+    opts: [["une allumette incandescente (braise) : si la flamme se ravive, le dioxygène est présent", 1], ["de l'eau de chaux", 0], ["du sulfate de cuivre anhydre", 0]],
+    expl: "Le dioxygène est le comburant : une braise s'enflamme à son contact. L'eau de chaux teste le CO₂, le sulfate de cuivre teste l'eau." },
+  { q: "L'équation de combustion du méthane est :", multi: false,
+    opts: [["CH₄ + 2 O₂ → CO₂ + 2 H₂O", 1], ["CH₄ + O₂ → CO₂ + H₂O", 0], ["CH₄ + 2 O₂ → CO + 2 H₂O", 0]],
+    expl: "Il y a 4 H à gauche, donc 2 H₂O. Il y a 4 O à droite (2 dans CO₂, 2 dans 2 H₂O), donc 2 O₂ à gauche." },
+  { q: "Dans la combustion de l'acide stéarique C₁₈H₃₆O₂, pour 1 mol d'acide stéarique il faut :", multi: false,
+    opts: [["1 mol de O₂", 0], ["26 mol de O₂", 1], ["18 mol de O₂", 0]],
+    expl: "C₁₈H₃₆O₂ + 26 O₂ → 18 CO₂ + 18 H₂O : le coefficient de O₂ est 26." },
+  { q: "Le protoxyde d'azote N₂O est :", multi: true,
+    opts: [["un destructeur de la couche d'ozone", 1], ["un gaz à effet de serre", 1], ["un gaz interdit par le protocole de Montréal en 1987", 0]],
+    expl: "N₂O détruit l'ozone et renforce l'effet de serre. Le protocole de Montréal (1987) vise les CFC, pas le N₂O." },
+  { q: "La couche d'ozone :", multi: false,
+    opts: [["filtre les rayons UV du Soleil", 1], ["retient le rayonnement infrarouge émis par la Terre", 0], ["est responsable de la température moyenne de 15 °C", 0]],
+    expl: "La couche d'ozone protège des UV. C'est l'effet de serre qui retient l'infrarouge et maintient une température moyenne d'environ 15 °C." },
+  { q: "Un gaz à effet de serre :", multi: false,
+    opts: [["absorbe le rayonnement infrarouge émis par la Terre", 1], ["absorbe les rayons UV", 0], ["est toujours un CFC", 0]],
+    expl: "Les GES (CO₂, CH₄, H₂O, N₂O) retiennent l'infrarouge émis par la surface de la Terre." },
+  { q: "Dans la loi des gaz parfaits PV = nRT, la température doit être exprimée en :", multi: false,
+    opts: [["degrés Celsius", 0], ["kelvin", 1], ["degrés Fahrenheit", 0]],
+    expl: "T(K) = T(°C) + 273,15. Une température de 20 °C vaut 293,15 K." },
+  { q: "Dans la loi des gaz parfaits, les unités SI sont :", multi: true,
+    opts: [["pascal (Pa) pour P", 1], ["mètre cube (m³) pour V", 1], ["litre (L) pour V", 0]],
+    expl: "Avec R = 8,314 Pa·m³·K⁻¹·mol⁻¹, il faut P en Pa et V en m³. Le litre doit être converti : 1 L = 10⁻³ m³." },
+  { q: "1 bar est égal à :", multi: false,
+    opts: [["100 Pa", 0], ["100 000 Pa (10⁵ Pa)", 1], ["1 000 000 Pa", 0]],
+    expl: "1 bar = 10⁵ Pa = 100 000 Pa. Pour passer de Pa en bar, on divise par 100 000." },
+  { q: "Un étudiant trouve une pression de 15 000 000 Pa. En bar, cela donne :", multi: false,
+    opts: [["15 bar", 0], ["150 bar", 1], ["1 500 bar", 0]],
+    expl: "15 000 000 / 100 000 = 150 bar." }
+];
+
+/* ---------- Questions générées (valeurs aléatoires) ---------- */
+const fr = (x, d) => x.toLocaleString('fr-FR', { maximumFractionDigits: d, minimumFractionDigits: 0 });
+const pick = a => a[Math.floor(Math.random() * a.length)];
+function uniqOpts(list) {
+  const seen = new Set(); const out = [];
+  for (const o of list) { if (!seen.has(o[0])) { seen.add(o[0]); out.push(o); } }
+  return out;
+}
+
+function genFractionMolaire() {
+  const n = pick([0.5, 1.5, 2.2, 3.6]);      // mol du constituant
+  const nt = pick([10, 15, 20, 25]);          // mol au total
+  const x = n / nt;
+  return { q: `Un mélange contient n<sub>i</sub> = ${fr(n, 1)} mol d'un gaz sur un total de n<sub>tot</sub> = ${fr(nt, 0)} mol. Quelle est sa fraction molaire ?`, multi: false,
+    opts: uniqOpts([[fr(x, 3), 1], [fr(x * 100, 1) + " (en %)", 0], [fr(nt / n, 2), 0], [fr(n + nt, 1), 0]]),
+    expl: `x = n<sub>i</sub> / n<sub>tot</sub> = ${fr(n, 1)} / ${fr(nt, 0)} = ${fr(x, 3)}. C'est sans unité. Le pourcentage serait ${fr(x * 100, 1)} %.` };
+}
+
+function genParticules() {
+  const [nom, x] = pick([["diazote", 0.7808], ["dioxygène", 0.2095], ["argon", 0.0093]]);
+  const N = pick([2000, 5000, 10000]);
+  const bon = Math.round(x * N);
+  return { q: `On considère ${fr(N, 0)} particules d'air. Combien y a-t-il de particules de ${nom} (fraction molaire ${fr(x, 4)}) ?`, multi: false,
+    opts: uniqOpts([[fr(bon, 0) + " particules", 1], [fr(x / N, 6) + " particules", 0], [fr(x * 100 * N, 0) + " particules", 0], [fr(N - bon, 0) + " particules", 0]]),
+    expl: `n = x × n<sub>tot</sub> = ${fr(x, 4)} × ${fr(N, 0)} = ${fr(x * N, 1)}, soit ${fr(bon, 0)} particules.` };
+}
+
+function genPression() {
+  const n = pick([20, 40, 61.5]);            // mol
+  const Tc = pick([10, 20, 25]);             // °C
+  const V = 10;                               // L (bouteille)
+  const P = n * 8.314 * (Tc + 273.15) / (V * 1e-3);   // Pa
+  const bon = P / 1e5;                        // bar
+  return { q: `Une bouteille de ${V} L contient n = ${fr(n, 1)} mol de dioxygène à ${Tc} °C. Quelle est la pression en bar (PV = nRT, R = 8,314) ?`, multi: false,
+    opts: uniqOpts([[fr(bon, 1) + " bar", 1], [fr(P, 0) + " bar", 0], [fr(n * 8.314 * Tc / (V * 1e-3) / 1e5, 1) + " bar", 0], [fr(bon * 1000, 0) + " bar", 0]]),
+    expl: `T = ${Tc} + 273,15 = ${fr(Tc + 273.15, 2)} K ; V = 10 L = 0,01 m³ ; P = nRT/V = ${fr(P, 0)} Pa = ${fr(bon, 1)} bar.` };
+}
+
+function genPpm() {
+  const ppm = pick([18.2, 5.2, 1.9, 5.0]);
+  const bon = ppm / 1e6;
+  return { q: `Un gaz est présent à ${fr(ppm, 1)} ppm dans l'air. Quelle est sa fraction molaire ?`, multi: false,
+    opts: uniqOpts([[fr(bon, 8), 1], [fr(ppm / 1e3, 6), 0], [fr(ppm / 1e5, 8), 0], [fr(ppm / 100, 4), 0]]),
+    expl: `1 ppm = 1 molécule sur 1 000 000 : x = ${fr(ppm, 1)} / 1 000 000 = ${fr(bon, 8)}.` };
+}
+
+function genEcart() {
+  const th = 0.2095;
+  const exp = pick([0.15, 0.18, 0.12]);
+  const e = Math.abs(th - exp) / th * 100;
+  return { q: `La valeur théorique de la fraction molaire du dioxygène est 0,2095. Une mesure donne ${fr(exp, 2)}. Quel est l'écart relatif ?`, multi: false,
+    opts: uniqOpts([[fr(e, 1) + " %", 1], [fr(Math.abs(th - exp) * 100, 1) + " %", 0], [fr(exp / th * 100, 1) + " %", 0], [fr(e / 10, 1) + " %", 0]]),
+    expl: `e = |V<sub>théo</sub> − V<sub>exp</sub>| / V<sub>théo</sub> = |0,2095 − ${fr(exp, 2)}| / 0,2095 = ${fr(e, 1)} %. La différence absolue seule ne suffit pas : il faut la rapporter à la valeur théorique.` };
+}
+
+/* ---------- Moteur ---------- */
+function shuffle(a) {
+  a = a.slice();
+  for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+  return a;
+}
+
+let series = [];
+
+function nouvelleSerie() {
+  const gens = shuffle([genFractionMolaire, genParticules, genPression, genPpm, genEcart]).slice(0, 4).map(f => f());
+  const pool = shuffle(STATIC).slice(0, 6).concat(gens);
+  series = shuffle(pool).map(q => ({ ...q, opts: shuffle(q.opts) }));
+  afficher();
+}
+
+function afficher() {
+  const app = document.getElementById('app');
+  let html = `<form id="form" onsubmit="return false;">`;
+  series.forEach((q, i) => {
+    const type = q.multi ? 'checkbox' : 'radio';
+    const consigne = q.multi ? ' <em class="sub">(plusieurs réponses possibles)</em>' : '';
+    html += `<div class="qcm-q" id="qq${i}"><p>${i + 1}. ${q.q}${consigne}</p>`;
+    q.opts.forEach((o, k) => {
+      html += `<label><input type="${type}" name="q${i}" value="${k}"> ${o[0]}</label>`;
+    });
+    html += `<div class="qcm-expl" id="ex${i}"></div></div>`;
+  });
+  html += `<button type="button" id="btn-corriger">Corriger</button></form><div id="score"></div>`;
+  app.innerHTML = html;
+  document.getElementById('btn-corriger').addEventListener('click', corriger);
+}
+
+function corriger() {
+  let score = 0;
+  series.forEach((q, i) => {
+    const sel = [...document.querySelectorAll(`input[name="q${i}"]`)].filter(b => b.checked).map(b => +b.value);
+    const bonnes = q.opts.map((o, k) => (o[1] ? k : -1)).filter(k => k >= 0);
+    const ok = sel.length === bonnes.length && sel.every(k => q.opts[k][1]);
+    if (ok) score++;
+    const bloc = document.getElementById('qq' + i);
+    bloc.classList.add(ok ? 'ok' : 'ko');
+    q.opts.forEach((o, k) => {
+      const lab = document.querySelector(`input[name="q${i}"][value="${k}"]`).parentElement;
+      if (o[1]) lab.innerHTML += ' <strong>✓</strong>';
+    });
+    document.getElementById('ex' + i).innerHTML = (ok ? 'Bonne réponse. ' : 'Pas tout à fait. ') + q.expl;
+    document.querySelectorAll(`input[name="q${i}"]`).forEach(b => b.disabled = true);
+  });
+  document.getElementById('score').textContent = `Score : ${score} / ${series.length}`;
+  document.getElementById('btn-corriger').remove();
+  const again = document.createElement('button');
+  again.type = 'button';
+  again.textContent = 'Nouvelle série (questions et valeurs différentes)';
+  again.addEventListener('click', nouvelleSerie);
+  document.getElementById('form').appendChild(again);
+  document.getElementById('score').scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+nouvelleSerie();
+</script>
+</main>
+</body>
+</html>

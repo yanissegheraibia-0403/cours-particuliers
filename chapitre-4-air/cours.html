@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cours et méthodes · Qualité de l'air</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<main>
+<header class="site"><a href="index.html">← Accueil</a> <a href="corrections.html">Corrections</a> <a href="qcm.html">QCM</a></header>
+
+<h1>Chapitre 4 · Qualité de l'air : bilan du cours</h1>
+<p class="sub">Composition de l'air, quantités de matière, tests chimiques, combustion, gaz parfaits, couche d'ozone et effet de serre. Les notions sont reprises dans l'ordre des activités.</p>
+
+<h2 id="composition">1. Composition de l'air</h2>
+<p>L'air est un <strong>mélange</strong> de gaz. Les deux constituants majoritaires sont le diazote (N₂) et le dioxygène (O₂). Les autres gaz (argon, dioxyde de carbone, néon, hélium, méthane, etc.) sont présents en très faibles proportions.</p>
+<table>
+  <tr><th>Gaz</th><th>Proportion</th><th>Fraction molaire x</th></tr>
+  <tr><td>Diazote N₂</td><td>78,08 %</td><td>0,7808</td></tr>
+  <tr><td>Dioxygène O₂</td><td>20,95 %</td><td>0,2095</td></tr>
+  <tr><td>Argon Ar</td><td>0,93 %</td><td>0,0093</td></tr>
+  <tr><td>Dioxyde de carbone CO₂</td><td>0,04 %</td><td>0,0004</td></tr>
+  <tr><td>Néon Ne</td><td>18,2 ppm</td><td>0,0000182</td></tr>
+  <tr><td>Hélium He</td><td>5,2 ppm</td><td>0,0000052</td></tr>
+  <tr><td>Monoxyde d'azote NO</td><td>5,0 ppm</td><td>0,000005</td></tr>
+  <tr><td>Méthane CH₄</td><td>1,9 ppm</td><td>0,0000019</td></tr>
+</table>
+<div class="box attention"><strong>Pourcent et ppm</strong>
+1 % = 1 molécule sur 100 ; 1 ppm (partie par million) = 1 molécule sur 1 000 000. Pour passer en fraction : 1 % ÷ 100 ; 1 ppm ÷ 1 000 000.</div>
+
+<h2 id="fraction">2. Fraction molaire et pourcentage molaire</h2>
+<div class="formule">x<sub>i</sub> = n<sub>i</sub> / n<sub>tot</sub>          (sans unité, entre 0 et 1)
+x<sub>i</sub> (%mol) = x<sub>i</sub> × 100</div>
+<ul>
+  <li>n<sub>i</sub> : quantité de matière du constituant i (mol) ; n<sub>tot</sub> : quantité de matière totale du mélange (mol).</li>
+  <li>Pour un nombre N de particules dans un échantillon : nombre de particules de i = x<sub>i</sub> × N.</li>
+  <li>Dans un mélange de gaz, le <strong>pourcentage en volume</strong> est égal au <strong>pourcentage molaire</strong> : à même température et même pression, une mole de gaz occupe le même volume quelle que soit sa nature.</li>
+</ul>
+
+<h2 id="volume-molaire">3. Volume molaire</h2>
+<div class="formule">V<sub>m</sub> = V / n    donc    n = V / V<sub>m</sub></div>
+<p>À 20 °C et sous pression atmosphérique, V<sub>m</sub> ≈ <strong>24,1 L·mol⁻¹</strong> pour tous les gaz (document de l'activité). Dans les corrections, la valeur de 24 L·mol⁻¹ est utilisée.</p>
+
+<h2 id="ecart">4. Écart relatif</h2>
+<div class="formule">e = |V<sub>théorique</sub> − V<sub>expérimentale</sub>| / V<sub>théorique</sub></div>
+<p>Il compare une valeur mesurée à une valeur de référence. On l'écrit souvent en pourcentage (× 100). Plus e est grand, plus l'écart est important.</p>
+
+<h2 id="tests">5. Tests chimiques à connaître</h2>
+<table>
+  <tr><th>Espèce à identifier</th><th>Test</th><th>Résultat positif</th></tr>
+  <tr><td>Dioxyde de carbone CO₂</td><td>Eau de chaux, solution saturée de Ca(OH)₂</td><td>Elle se trouble : précipité blanc de carbonate de calcium CaCO₃(s)</td></tr>
+  <tr><td>Eau (liquide ou vapeur)</td><td>Sulfate de cuivre anhydre CuSO₄ (poudre blanche)</td><td>Il devient bleu : formation de CuSO₄(H₂O)₅</td></tr>
+  <tr><td>Dioxygène O₂</td><td>Allumette incandescente (braise, sans flamme) approchée du milieu</td><td>La flamme se ravive</td></tr>
+</table>
+<div class="formule">Eau de chaux : Ca(OH)₂ + CO₂ → CaCO₃ + H₂O
+Sulfate de cuivre : CuSO₄ + 5 H₂O → CuSO₄(H₂O)₅</div>
+
+<h2 id="combustion">6. Combustion</h2>
+<p>Une <strong>combustion</strong> est une réaction chimique entre un <strong>combustible</strong> (bois, méthane CH₄, cire…) et un <strong>comburant</strong> (le plus souvent le dioxygène). Elle produit du dioxyde de carbone et de l'eau (vapeur).</p>
+<div class="formule">CH₄ + 2 O₂ → CO₂ + 2 H₂O</div>
+<p>Une combustion ne peut pas avoir lieu sans comburant : c'est pour cela qu'une bougie placée sous une éprouvette s'éteint une fois le dioxygène consommé.</p>
+
+<h3 id="stoech">Lire les coefficients : rapport stœchiométrique</h3>
+<p>À l'équivalence (réactifs dans les proportions de l'équation), on a : n(combustible) / a = n(O₂) / b.</p>
+<div class="formule">Combustion de l'acide stéarique C₁₈H₃₆O₂ :
+C₁₈H₃₆O₂ + 26 O₂ → 18 CO₂ + 18 H₂O</div>
+<p>Donc n(C₁₈H₃₆O₂) = n(O₂) / 26.</p>
+
+<h2 id="gaz-parfait">7. Modèle du gaz parfait</h2>
+<p>Dans le modèle du gaz parfait, les molécules sont ponctuelles et n'interagissent pas, sauf lors des chocs. Pression, volume, quantité de matière et température sont reliés par :</p>
+<div class="formule">P × V = n × R × T</div>
+<table>
+  <tr><th>Grandeur</th><th>Unité du cours</th><th>Conversion</th></tr>
+  <tr><td>Pression P</td><td>Pa (pascal)</td><td>1 bar = 100 000 Pa = 10⁵ Pa</td></tr>
+  <tr><td>Volume V</td><td>m³</td><td>1 L = 0,001 m³ = 10⁻³ m³</td></tr>
+  <tr><td>Quantité de matière n</td><td>mol</td><td>—</td></tr>
+  <tr><td>Température T</td><td>K (kelvin)</td><td>T(K) = T(°C) + 273,15</td></tr>
+  <tr><td>Constante R</td><td>Pa·m³·K⁻¹·mol⁻¹</td><td>R = 8,314</td></tr>
+</table>
+<div class="box methode"><strong>Méthode : calculer une pression</strong>
+1. Convertir V en m³ et T en K.<br>
+2. Calculer P = n × R × T / V (en Pa).<br>
+3. Convertir en bar : diviser par 100 000.</div>
+
+<h2 id="ozone-effet-serre">8. Couche d'ozone et effet de serre</h2>
+<table>
+  <tr><th></th><th>Couche d'ozone</th><th>Effet de serre</th></tr>
+  <tr><td>Rôle</td><td>Filtre les rayons UV du Soleil</td><td>Maintient une température moyenne d'environ 15 °C</td></tr>
+  <tr><td>Gaz jouant ce rôle</td><td>Ozone O₃</td><td>Dioxyde de carbone CO₂, eau H₂O</td></tr>
+  <tr><td>Problème</td><td>Trou au-dessus de l'Antarctique</td><td>Augmentation de l'effet de serre, dérèglement climatique</td></tr>
+  <tr><td>Pollution responsable</td><td>CFC ; protoxyde d'azote N₂O</td><td>CO₂ ; méthane CH₄ ; eau H₂O ; protoxyde d'azote N₂O</td></tr>
+  <tr><td>Solution</td><td>Interdiction des CFC (protocole de Montréal, 1987)</td><td>Limiter les émissions de gaz à effet de serre (GES)</td></tr>
+</table>
+<p>Un <strong>gaz à effet de serre</strong> absorbe le rayonnement infrarouge (IR) émis par la Terre et le renvoie vers le sol. Le N₂O est le seul gaz commun aux deux problèmes : il détruit l'ozone et il est un GES.</p>
+
+<h2>9. Liste de révision</h2>
+<ul>
+  <li>☐ Je convertis un pourcentage ou des ppm en fraction molaire.</li>
+  <li>☐ J'applique x<sub>i</sub> = n<sub>i</sub> / n<sub>tot</sub> et je calcule un nombre de particules.</li>
+  <li>☐ J'utilise V<sub>m</sub> = V / n, à 24 L·mol⁻¹ dans les corrections.</li>
+  <li>☐ Je calcule un écart relatif et je le commente (sources d'erreur).</li>
+  <li>☐ Je connais les 3 tests : eau de chaux, sulfate de cuivre anhydre, allumette.</li>
+  <li>☐ J'écris une combustion avec les bons coefficients et je lis le rapport stœchiométrique.</li>
+  <li>☐ Je convertis L, °C et bar avant d'appliquer P V = n R T.</li>
+  <li>☐ Je distingue la couche d'ozone et l'effet de serre (rôle, gaz, problème, solution).</li>
+</ul>
+</main>
+</body>
+</html>
